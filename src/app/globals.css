@@ -3,9 +3,9 @@
 :root {
   --color-obsidian-base: #121418;
   --color-soft-white: #f5f7fa;
-  --color-royal-gold: #d4af37;
+  --color-royal-gold: #f26500;
   --color-cool-silver: #c0c7d1;
-  --color-warm-amber: #f2c94c;
+  --color-warm-amber: #ff8a1a;
 
   --background: var(--color-obsidian-base);
   --foreground: var(--color-soft-white);

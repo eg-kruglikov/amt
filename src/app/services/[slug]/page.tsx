@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/PageIntro";
+import { ServiceCover } from "@/components/ServiceCover";
 import { getServiceBySlug, services } from "@/data/services";
 import { site } from "@/lib/site";
 
@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return { title: "Услуга" };
   return {
     title: service.title,
-    description: `${service.summary} ${site.name} (${site.tagline.toLowerCase()}), ${site.city}.`,
+    description: service.seoDescription,
+    alternates: { canonical: `/services/${service.slug}` },
   };
 }
 
@@ -42,19 +43,16 @@ export default async function ServicePage({ params }: Props) {
       </nav>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
-        <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-brand-silver/20">
-          <Image
-            src={service.image}
-            alt={service.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
+        <ServiceCover
+          service={service}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          priority
+          rounded
+        />
         <div className="space-y-6">
           <PageIntro
-            eyebrow={`${site.name} · ${site.tagline}`}
+            align="left"
+            eyebrow={`${site.fullName} · ${site.city}`}
             title={service.title}
             description={service.summary}
           />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -6,19 +7,6 @@ const nav = [
   { href: "/services", label: "Услуги" },
   { href: "/contacts", label: "Контакты" },
 ] as const;
-
-/** Временный знак в шапке; после готовности логотипа от дизайнера замени на <Image src="/images/logo/..." /> */
-function BrandMark() {
-  const letters = site.name.slice(0, 3).toUpperCase();
-  return (
-    <span
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-gold/45 bg-brand-gold/10 text-[0.6rem] font-bold tracking-[0.06em] text-brand-gold"
-      aria-hidden
-    >
-      {letters}
-    </span>
-  );
-}
 
 export function Header() {
   return (
@@ -29,11 +17,15 @@ export function Header() {
             href="/"
             className="flex items-center gap-3 text-brand-white transition-colors hover:text-brand-gold"
           >
-            <BrandMark />
-            <span className="flex min-w-0 flex-col leading-tight">
-              <span className="text-sm font-semibold tracking-wide">{site.name}</span>
-              <span className="text-xs text-brand-silver">{site.city}</span>
-            </span>
+            <Image
+              src="/images/logo/logo.webp"
+              alt={site.fullName}
+              width={512}
+              height={512}
+              priority
+              unoptimized
+              className="h-20 w-20 shrink-0 md:h-24 md:w-24"
+            />
           </Link>
           <a
             href={`tel:${site.phoneTel}`}

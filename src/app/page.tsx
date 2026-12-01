@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ServiceCover } from "@/components/ServiceCover";
 import { services } from "@/data/services";
 import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const preview = services.slice(0, 3);
@@ -11,7 +17,7 @@ export default function Home() {
         {/* unoptimized: без /_next/image — иначе после замены hero.webp с тем же именем часто отдаётся старый кэш */}
         <Image
           src="/images/hero/hero.webp"
-          alt={`${site.name}, ${site.tagline} — ${site.city}`}
+          alt={`${site.fullName} — ${site.tagline.toLowerCase()} в ${site.cityIn}`}
           fill
           className="object-cover object-center"
           priority
@@ -33,14 +39,15 @@ export default function Home() {
               {site.city} · {site.region}
             </p>
             <p className="text-sm font-medium text-brand-gold/95 sm:text-base">
-              {site.name} — {site.tagline}
+              {site.fullName}
             </p>
             <h1 className="text-4xl font-semibold tracking-tight text-brand-white sm:text-5xl lg:text-[2.75rem] lg:leading-[1.12] xl:text-5xl xl:leading-tight 2xl:text-6xl 2xl:leading-tight">
-              Ремонт и обслуживание: двигатель, ходовая, ГРМ и ТО
+              Кузовной бокс и ремонт Touareg в {site.cityIn}
             </h1>
             <p className="text-lg leading-relaxed text-brand-silver sm:text-xl sm:leading-relaxed">
-              Акцент на двигатель, ГРМ, сцепление и подвеску. Понятная смета,
-              запись в {site.city}.
+              Фургоны, микроавтобусы, грузовики и легковые: варят, красят и
+              делают слесарку в одном цехе. Touareg берут отдельной очередью.{" "}
+              {site.hours}.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
@@ -58,6 +65,35 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="border-b border-brand-silver/10">
+        <ul className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3">
+          <li>
+            <p className="text-xs font-semibold tracking-[0.16em] text-brand-silver uppercase">
+              Время
+            </p>
+            <p className="mt-1 text-base font-medium text-brand-white">
+              {site.hours}
+            </p>
+          </li>
+          <li>
+            <p className="text-xs font-semibold tracking-[0.16em] text-brand-silver uppercase">
+              Как добраться
+            </p>
+            <p className="mt-1 text-base font-medium text-brand-white">
+              {site.landmark}
+            </p>
+          </li>
+          <li>
+            <p className="text-xs font-semibold tracking-[0.16em] text-brand-silver uppercase">
+              Нормо-час Touareg
+            </p>
+            <p className="mt-1 text-base font-medium text-brand-white">
+              от 2 550 ₽
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl space-y-10 px-4 py-16 sm:px-6">
@@ -81,15 +117,10 @@ export default function Home() {
                 href={`/services/${s.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-silver/15 bg-black/20 transition-colors hover:border-brand-gold/40"
               >
-                <div className="relative aspect-video w-full border-b border-brand-silver/10">
-                  <Image
-                    src={s.image}
-                    alt={s.title}
-                    fill
-                    className="object-cover opacity-90 transition-opacity group-hover:opacity-100"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
+                <ServiceCover
+                  service={s}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
                 <div className="flex flex-1 flex-col gap-2 p-5">
                   <h3 className="text-lg font-semibold text-brand-white group-hover:text-brand-gold">
                     {s.title}
@@ -111,10 +142,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="rounded-3xl border border-brand-gold/25 bg-brand-gold/5 px-8 py-10 text-center md:px-14">
             <h2 className="text-2xl font-semibold text-brand-white md:text-3xl">
-              Запись в {site.name} · {site.city}
+              Запись в {site.fullName} · {site.city}
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-brand-silver">
-              Позвоните или загляните на страницу контактов — подскажем по услугам и времени.
+              {site.hours}. {site.addressLine}. {site.landmark}.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
