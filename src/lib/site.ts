@@ -14,6 +14,6 @@ export const site = {
   phoneDisplay: "+7 (925) 934-20-03",
   phoneTel: "+79259342003",
   mapsUrl: "https://yandex.ru/maps/org/arm_/238305751999/",
-  /** Код из файла public/yandex_fb785979520ebb34.html */
-  yandexVerification: "fb785979520ebb34",
+  /** Метатег Вебмастера для armplus.pro */
+  yandexVerification: "7b71a997a827166e",
 } as const;
