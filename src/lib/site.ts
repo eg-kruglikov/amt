@@ -16,4 +16,6 @@ export const site = {
   mapsUrl: "https://yandex.ru/maps/org/arm_/238305751999/",
   /** Метатег Вебмастера для armplus.pro */
   yandexVerification: "7b71a997a827166e",
+  /** Счётчик Яндекс Метрики для armplus.pro */
+  metrikaId: 114802975,
 } as const;

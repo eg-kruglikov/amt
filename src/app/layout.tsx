@@ -55,7 +55,7 @@ export default function RootLayout({
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://mc.yandex.ru/watch/108348778"
+              src={`https://mc.yandex.ru/watch/${site.metrikaId}`}
               style={{ position: "absolute", left: "-9999px" }}
               alt=""
             />

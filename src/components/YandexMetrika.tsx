@@ -1,6 +1,7 @@
 import Script from "next/script";
+import { site } from "@/lib/site";
 
-const METRIKA_ID = 108348778;
+const METRIKA_ID = site.metrikaId;
 
 declare global {
   interface Window {
