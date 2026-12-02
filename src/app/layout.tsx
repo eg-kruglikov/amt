@@ -18,13 +18,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = `${site.fullName} — бокс в ${site.cityIn}, территория бетонного завода. ${site.landmark}. Кузов фургонов и грузовиков, Volkswagen Touareg и текущий ремонт. ${site.hours}.`;
+const title = "Автосервис в Мытищах — ремонт и малярка | АРМ+";
+const description =
+  "АРМ Плюс в Мытищах: ремонт коммерческого транспорта, ремонт легковых и малярная мастерская. Смету называем до разборки. Челюскинская, ежедневно 9:00–19:00.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: `${site.fullName} — ${site.tagline.toLowerCase()} в ${site.cityIn}`,
-    template: `%s · ${site.name} · ${site.city}`,
+    absolute: title,
   },
   description,
   robots: { index: true, follow: true },
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     siteName: site.fullName,
-    title: `${site.fullName} — ${site.tagline.toLowerCase()} в ${site.cityIn}`,
+    title,
     description,
   },
 };

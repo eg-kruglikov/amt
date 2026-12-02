@@ -41,6 +41,36 @@ export function LocalBusinessJsonLd() {
       closes: "19:00",
     },
     areaServed: site.city,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Направления",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Ремонт коммерческого транспорта",
+            url: `${url}/kommercheskiy`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Ремонт легковых автомобилей",
+            url: `${url}/legkovye`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Малярная мастерская",
+            url: `${url}/malyarnaya`,
+          },
+        },
+      ],
+    },
   };
 
   return (

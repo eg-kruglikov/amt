@@ -4,8 +4,8 @@ import { PageIntro } from "@/components/PageIntro";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Адрес и телефон",
-  description: `${site.fullName}, ${site.city}: ${site.addressLine}. ${site.landmark}. Звоните ${site.phoneDisplay}, ${site.hours.toLowerCase()}.`,
+  title: { absolute: "Адрес автосервиса в Мытищах — Челюскинская | АРМ+" },
+  description: `${site.fullName}, ${site.city}: ${site.addressLine}. ${site.landmark}. ${site.phoneDisplay}, ${site.hours.toLowerCase()}.`,
   alternates: { canonical: "/contacts" },
 };
 
@@ -14,8 +14,8 @@ export default function ContactsPage() {
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
       <PageIntro
         eyebrow={site.city}
-        title="Адрес и телефон"
-        description={`${site.landmark}. Бокс на территории бетонного завода, ${site.hours.toLowerCase()}.`}
+        title="Адрес автосервиса в Мытищах"
+        description={`${site.landmark}. ${site.addressLine}, ${site.hours.toLowerCase()}.`}
       />
 
       <div className="mt-12 space-y-8 rounded-3xl border border-brand-silver/15 bg-black/20 p-8">
@@ -46,6 +46,17 @@ export default function ContactsPage() {
           </h2>
           <p className="mt-2 text-lg text-brand-white">{site.hours}</p>
         </div>
+        <div>
+          <h2 className="text-sm font-semibold tracking-wide text-brand-silver uppercase">
+            Что назвать по телефону
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-brand-silver">
+            Марку. Для Touareg — поколение GP, NF, FL или CR. Для коммерческого
+            транспорта — Transit, Ducato, Sprinter, Crafter или близкую модель.
+            Что случилось и удобный день. Если нужна покраска, скажите, какая
+            панель битая.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-4 border-t border-brand-silver/10 pt-8">
           <a
             href={site.mapsUrl}
@@ -59,7 +70,7 @@ export default function ContactsPage() {
             href="/services"
             className="inline-flex rounded-full border border-brand-silver/35 px-6 py-3 text-sm font-semibold text-brand-white hover:border-brand-gold hover:text-brand-gold"
           >
-            К списку услуг
+            Все работы
           </Link>
         </div>
       </div>

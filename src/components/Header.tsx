@@ -3,8 +3,9 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const nav = [
-  { href: "/", label: "Главная" },
-  { href: "/services", label: "Услуги" },
+  { href: "/kommercheskiy", label: "Коммерция" },
+  { href: "/legkovye", label: "Легковые" },
+  { href: "/malyarnaya", label: "Малярка" },
   { href: "/contacts", label: "Контакты" },
 ] as const;
 

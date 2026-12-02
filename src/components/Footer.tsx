@@ -17,16 +17,37 @@ export function Footer() {
             className="h-28 w-28"
           />
           <p className="text-sm leading-relaxed text-brand-silver">
-            Кузов и покраска, ремонт Volkswagen Touareg, обслуживание легковых
-            и коммерческого транспорта. Есть шиномонтаж.
+            Ремонт коммерческого транспорта, ремонт легковых и малярная
+            мастерская. Touareg ведём отдельной очередью.
+            Есть шиномонтаж.
           </p>
         </div>
         <div className="space-y-3">
           <p className="text-sm font-semibold text-brand-white">Навигация</p>
           <ul className="space-y-2 text-sm text-brand-silver">
             <li>
+              <Link href="/kommercheskiy" className="hover:text-brand-gold">
+                Коммерческий транспорт
+              </Link>
+            </li>
+            <li>
+              <Link href="/legkovye" className="hover:text-brand-gold">
+                Легковые
+              </Link>
+            </li>
+            <li>
+              <Link href="/malyarnaya" className="hover:text-brand-gold">
+                Малярная мастерская
+              </Link>
+            </li>
+            <li>
+              <Link href="/kak-prohodit" className="hover:text-brand-gold">
+                Как проходит ремонт
+              </Link>
+            </li>
+            <li>
               <Link href="/services" className="hover:text-brand-gold">
-                Услуги
+                Все работы
               </Link>
             </li>
             <li>

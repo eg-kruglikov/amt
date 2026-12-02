@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { directions } from "@/data/directions";
 import { services } from "@/data/services";
 import { getBaseUrl } from "@/lib/baseUrl";
 
@@ -12,10 +13,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/kak-prohodit`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/services`,
       changeFrequency: "weekly",
-      priority: 0.9,
+      priority: 0.8,
     },
+    ...directions.map(
+      (d): MetadataRoute.Sitemap[number] => ({
+        url: `${baseUrl}/${d.slug}`,
+        changeFrequency: "weekly",
+        priority: 0.9,
+      }),
+    ),
     {
       url: `${baseUrl}/contacts`,
       changeFrequency: "monthly",
